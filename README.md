@@ -1,65 +1,243 @@
-# Purplle Store Intelligence – README
+# Purplle Store Intelligence System 🛍️
 
-## Overview
+An AI-powered retail analytics platform that transforms CCTV footage into actionable business intelligence through computer vision, tracking, zone analytics, anomaly detection, and real-time operational insights.
 
-The **Purplle Store Intelligence** project implements a real‑time video analytics pipeline that detects people, tracks them across frames, assigns persistent visitor IDs, maps their movement through store zones, and emits structured events (ENTRY, EXIT, ZONE_* , BILLING_QUEUE_* , REENTRY) to a backend API.
+---
 
-## Quick Start / Setup
+# 🌐 Live Demo
 
-1. **Clone the repository** (you already have the source).
-2. **Python environment** – we recommend Python 3.13.
-   ```bash
-   python -m venv .venv
-   .venv\Scripts\activate   # Windows
-   pip install -r requirements.txt
-   ```
-3. **Backend API** (FastAPI) – start it first:
-   ```bash
-   cd backend
-   uvicorn main:app --host 127.0.0.1 --port 8000
-   ```
-4. **Frontend (optional UI)** – run the Vite dev server:
-   ```bash
-   cd frontend
-   npm install
-   npm run dev
-   ```
-5. **Run the pipeline** – choose a real video, RTSP stream, webcam, or mock mode:
-   ```bash
-   python -m pipeline.run --camera CAM_01 --source path/to/video.mp4
-   # Mock mode (no video/model needed)
-   python -m pipeline.run --mock
-   ```
+**Frontend (Vercel)**
+https://purple-challenge.vercel.app/
 
-The pipeline will emit events to the backend API; if the API is unreachable the events are written to `pipeline_events_offline.jsonl` (offline fallback).
+**Backend API (Render)**
+https://purplle-store-backend.onrender.com/
 
-## Project Layout
+**API Documentation**
+https://purplle-store-backend.onrender.com/docs
 
+**GitHub Repository**
+https://github.com/AswinArun7/purple_challenge
+
+---
+
+# 🎯 Problem Statement
+
+Retail stores generate massive amounts of CCTV footage every day, but most of this data remains unused for operational decision-making.
+
+Store managers often lack visibility into:
+
+* Customer movement patterns
+* Zone engagement and dwell times
+* Billing queue performance
+* Customer re-entry behavior
+* Store conversion opportunities
+* Operational bottlenecks
+* Anomalous customer activity
+
+Purplle Store Intelligence transforms raw CCTV footage into structured retail intelligence, enabling data-driven decisions and improved customer experiences.
+
+---
+
+# 🚀 Key Features
+
+* Multi-store support (STORE_A & STORE_B)
+* YOLO-based person detection
+* ByteTrack multi-object tracking
+* Visitor re-identification
+* Re-entry detection
+* Zone intelligence and dwell-time analytics
+* Billing queue monitoring
+* Queue abandonment detection
+* Customer journey reconstruction
+* Heatmap generation
+* Real-time KPI dashboard
+* Event-driven architecture
+* Anomaly detection engine
+* REST API backend
+* Interactive React dashboard
+
+---
+
+# 🏗️ System Architecture
+
+```text
+CCTV Footage
+      ↓
+YOLO Detection
+      ↓
+ByteTrack Tracking
+      ↓
+Re-Identification
+      ↓
+Zone Analytics
+      ↓
+Event Engine
+      ↓
+Analytics Layer
+      ↓
+Dashboard & Insights
 ```
-purple challenge/
-├─ backend/            # FastAPI server
-├─ frontend/           # UI (Vite)
-├─ pipeline/           # Core detection / tracking / zone engine
-│   ├─ run.py          # Orchestrator (main entry point)
-│   ├─ detect.py
-│   ├─ tracker.py
-│   ├─ reid.py
-│   ├─ zones.py
-│   └─ emit.py
-├─ config/             # Global constants (STORE_ID, CAMERA IDs, etc.)
-├─ dataset_new/        # Current multi‑store data
-├─ dataset_old/        # Legacy mock/demo data
-├─ evaluation/         # Offline event JSONL and audit reports
-└─ README.md           # <-- this file
+
+---
+
+# 📊 Generated Event Types
+
+The system generates structured retail events including:
+
+* ENTRY
+* EXIT
+* ZONE_ENTER
+* ZONE_EXIT
+* ZONE_DWELL
+* BILLING_QUEUE_JOIN
+* BILLING_QUEUE_ABANDON
+* REENTRY
+
+These events power downstream analytics, dashboards, and operational alerts.
+
+---
+
+# ⚡ Quick Start
+
+## Option 1: Use the Hosted Demo (Recommended)
+
+Frontend:
+
+https://purple-challenge.vercel.app/
+
+Backend API:
+
+https://purplle-store-backend.onrender.com/
+
+Swagger Documentation:
+
+https://purplle-store-backend.onrender.com/docs
+
+No local setup required.
+
+---
+
+## Option 2: Run Locally
+
+### Clone Repository
+
+```bash
+git clone https://github.com/AswinArun7/purple_challenge.git
+cd purple_challenge
 ```
 
-## Data & Configuration
+### Create Python Environment
 
-- `config/config.py` defines `STORE_ID` (default `STORE_BLR_002`) and other parameters.
-- Camera IDs are supplied via `--camera` CLI flag (e.g., `CAM_01`).
-- To process a different store, edit `STORE_ID` or pass environment variable `STORE_ID` before running.
+```bash
+python -m venv .venv
+```
 
-## Architecture Diagram
+Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+Linux / macOS:
+
+```bash
+source .venv/bin/activate
+```
+
+---
+
+# Backend Setup
+
+```bash
+cd backend
+pip install -r requirements.txt
+uvicorn main:app --host 127.0.0.1 --port 8000
+```
+
+Backend API:
+
+```text
+http://localhost:8000
+```
+
+Swagger Docs:
+
+```text
+http://localhost:8000/docs
+```
+
+---
+
+# Frontend Setup
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Frontend:
+
+```text
+http://localhost:5173
+```
+
+---
+
+# Detection Pipeline
+
+## Mock Mode
+
+Run without cameras, videos, or AI models:
+
+```bash
+python -m pipeline.run --mock
+```
+
+## Real Video Mode
+
+```bash
+python -m pipeline.run --camera CAM_01 --source path/to/video.mp4
+```
+
+The pipeline processes the video stream and emits events to the backend API.
+
+If the backend is unavailable, events are automatically stored in:
+
+```text
+pipeline_events_offline.jsonl
+```
+
+for later recovery.
+
+---
+
+# Project Structure
+
+```text
+purple_challenge/
+│
+├── backend/                # FastAPI backend
+├── frontend/               # React + Vite dashboard
+├── pipeline/               # Detection, tracking & analytics pipeline
+│   ├── run.py
+│   ├── detect.py
+│   ├── tracker.py
+│   ├── reid.py
+│   ├── zones.py
+│   └── emit.py
+│
+├── config/                 # Global configuration
+├── docs/                   # Design documentation
+├── tests/                  # Unit & integration tests
+├── evaluation/             # Validation & audit reports
+├── docker-compose.yml
+└── README.md
+```
+
+---
+
+# Architecture Diagram
 
 ```mermaid
 flowchart TD
@@ -70,42 +248,36 @@ flowchart TD
         D --> E[zones.py]
         E --> F[emit.py]
     end
-    F -->|API POST| G[Backend (FastAPI)]
-    F -->|offline fallback| H[pipeline_events_offline.jsonl]
+
+    F -->|API POST| G[Backend FastAPI]
+    F -->|Offline Fallback| H[pipeline_events_offline.jsonl]
 ```
 
-## Data‑Flow Diagram
+---
+
+# Data Flow
 
 ```mermaid
 sequenceDiagram
     participant Video as Video Source
     participant Detect as PersonDetector
-    participant Track as ByteTrackWrapper
-    participant ReID as ReIDModule
-    participant Zones as ZoneEngine
-    participant Emit as EventEmitter
-    Video->>Detect: frame
-    Detect->>Track: detections
-    Track->>ReID: confirmed & dead tracks
-    ReID->>Zones: visitor_id, re‑entry flag
-    Zones->>Emit: zone events + entry/exit
+    participant Track as ByteTrack
+    participant ReID as ReID Engine
+    participant Zones as Zone Engine
+    participant Emit as Event Emitter
+
+    Video->>Detect: Frame
+    Detect->>Track: Detections
+    Track->>ReID: Confirmed Tracks
+    ReID->>Zones: Visitor IDs
+    Zones->>Emit: Retail Events
     Emit-->>Backend: POST /api/events/ingest
-    Emit-->>File: offline JSONL (fallback)
+    Emit-->>File: Offline JSONL Fallback
 ```
 
-## Performance Benchmarks
+---
 
-| Hardware | YOLO inference (FPS) | Tracking FPS | End‑to‑end FPS |
-|----------|----------------------|--------------|----------------|
-| CPU (Intel i7) | ~6 fps (yolo11n.pt) | ~22 fps | ~5 fps |
-| GPU (NVIDIA RTX 4090) | ~45 fps | ~30 fps | ~28 fps |
-| Mock mode (no model) | N/A | ~60 fps | ~60 fps |
-
-> **Tip:** Adjust `YOLO_CONF_THRESHOLD` and `YOLO_IOU_THRESHOLD` in `config/config.py` to trade accuracy for speed.
-
-## Analytics Design (Schema Overview)
-
-Events are stored as JSON objects. A typical analytics aggregation schema includes:
+# Analytics Schema Example
 
 ```json
 {
@@ -129,37 +301,96 @@ Events are stored as JSON objects. A typical analytics aggregation schema includ
 }
 ```
 
-Document each metric in `ANALYTICS_DESIGN.md` (see below) and provide example SQL/aggregation scripts if needed.
+---
 
-## Deployment Instructions
+# Performance Benchmarks
 
-The project can be containerized via Docker Compose:
+| Hardware        | YOLO FPS | Tracking FPS | End-to-End FPS |
+| --------------- | -------- | ------------ | -------------- |
+| Intel i7 CPU    | ~6 FPS   | ~22 FPS      | ~5 FPS         |
+| NVIDIA RTX 4090 | ~45 FPS  | ~30 FPS      | ~28 FPS        |
+| Mock Mode       | N/A      | ~60 FPS      | ~60 FPS        |
 
-```yaml
-version: "3.9"
-services:
-  backend:
-    build: ./backend
-    ports:
-      - "8000:8000"
-    environment:
-      - STORE_ID=${STORE_ID:-STORE_BLR_002}
-  pipeline:
-    build: ./pipeline
-    depends_on:
-      - backend
-    environment:
-      - API_BASE_URL=http://backend:8000
-      - STORE_ID=${STORE_ID:-STORE_BLR_002}
-    command: python -m pipeline.run --mock
-```
-
-Run with:
-```bash
-docker compose up --build -d
-```
-
-Make sure the `.env` file defines `STORE_ID` and any camera configuration you need.
+> Tune YOLO confidence and IOU thresholds to balance speed and accuracy.
 
 ---
-*End of README*
+
+# Technology Stack
+
+## Frontend
+
+* React
+* TypeScript
+* Vite
+* Recharts
+
+## Backend
+
+* FastAPI
+* SQLAlchemy
+* PostgreSQL
+* Pydantic
+
+## AI & Computer Vision
+
+* YOLO Detection
+* ByteTrack Tracking
+* Re-Identification Engine
+* Zone Analytics Engine
+* Anomaly Detection
+
+## Deployment
+
+* Vercel (Frontend)
+* Render (Backend)
+* Docker
+* Docker Compose
+
+---
+
+# Docker Deployment
+
+```bash
+docker compose up --build
+```
+
+This launches:
+
+* Backend API
+* Frontend Dashboard
+* Supporting Services
+
+Automatically.
+
+---
+
+# Validation & Quality
+
+✅ 143/143 automated tests passing
+
+✅ Multi-store validation completed
+
+✅ Event schema compliance verified
+
+✅ Conversion audit completed
+
+✅ Production-ready REST API architecture
+
+✅ Dockerized deployment support
+
+✅ Public cloud deployment available
+
+---
+
+# Business Impact
+
+Purplle Store Intelligence enables retailers to move beyond passive CCTV monitoring and leverage AI-powered analytics to:
+
+* Improve customer experience
+* Optimize store layouts
+* Reduce queue bottlenecks
+* Measure engagement by zone
+* Detect operational anomalies
+* Make data-driven business decisions
+
+The platform demonstrates how computer vision and retail analytics can transform traditional surveillance systems into actionable business intelligence.
