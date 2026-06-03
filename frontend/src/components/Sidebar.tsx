@@ -6,7 +6,7 @@ import {
 } from 'lucide-react';
 
 const NAV_ITEMS = [
-  { path: '/',             icon: LayoutDashboard, label: 'Dashboard',         badge: null },
+  { path: '/dashboard',  icon: LayoutDashboard, label: 'Dashboard',         badge: null },
   { path: '/monitoring',   icon: Video,           label: 'Live Monitoring',   badge: 'LIVE' },
   { path: '/heatmap',      icon: Map,             label: 'Heatmap Analytics', badge: null },
   { path: '/journey',      icon: Users,           label: 'Customer Journey',  badge: null },
@@ -93,9 +93,7 @@ const Sidebar: React.FC = () => {
       {/* Nav Items */}
       <nav style={{ flex: 1, padding: '12px 8px', overflow: 'hidden' }}>
         {NAV_ITEMS.map(({ path, icon: Icon, label, badge }) => {
-          const isActive = path === '/'
-            ? location.pathname === '/'
-            : location.pathname.startsWith(path);
+          const isActive = location.pathname.startsWith(path);
 
           return (
             <NavLink
