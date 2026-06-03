@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+.pytest_cache/
+*.pyc
+*.pyo
+
+# Node
+node_modules/
+frontend/node_modules/
+
+# Environment
+.env
+backend/.env
+
+# Datasets
+dataset_new/
+dataset_old/
+
+# Models
+*.pt
+yolo11n.pt
+
+# Generated files
+pipeline_events_offline.jsonl
+*.log
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

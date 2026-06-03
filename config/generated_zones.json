@@ -1,0 +1,212 @@
+{
+  "schema_version": "1.0",
+  "manual_override": false,
+  "source_image": "C:\\Users\\Aswin Arun\\OneDrive\\Documents\\Desktop\\purple challenge\\dataset\\layout\\store_layout_current.png",
+  "image_size": [
+    1415,
+    596
+  ],
+  "zone_count": 8,
+  "zones": [
+    {
+      "zone_id": "ENTRANCE",
+      "label": "Entrance / Welcome Area",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          200,
+          0
+        ],
+        [
+          200,
+          596
+        ],
+        [
+          0,
+          596
+        ]
+      ],
+      "color_hint": "neutral",
+      "source": "manual",
+      "confidence": 0.95
+    },
+    {
+      "zone_id": "SKINCARE",
+      "label": "Skincare",
+      "polygon": [
+        [
+          200,
+          0
+        ],
+        [
+          500,
+          0
+        ],
+        [
+          500,
+          298
+        ],
+        [
+          200,
+          298
+        ]
+      ],
+      "color_hint": "blue",
+      "source": "manual",
+      "confidence": 0.85
+    },
+    {
+      "zone_id": "MAKEUP",
+      "label": "Makeup & Cosmetics",
+      "polygon": [
+        [
+          200,
+          298
+        ],
+        [
+          500,
+          298
+        ],
+        [
+          500,
+          596
+        ],
+        [
+          200,
+          596
+        ]
+      ],
+      "color_hint": "pink",
+      "source": "manual",
+      "confidence": 0.85
+    },
+    {
+      "zone_id": "HAIRCARE",
+      "label": "Hair Care",
+      "polygon": [
+        [
+          500,
+          0
+        ],
+        [
+          800,
+          0
+        ],
+        [
+          800,
+          298
+        ],
+        [
+          500,
+          298
+        ]
+      ],
+      "color_hint": "green",
+      "source": "manual",
+      "confidence": 0.8
+    },
+    {
+      "zone_id": "FRAGRANCE",
+      "label": "Fragrance & Deodorants",
+      "polygon": [
+        [
+          500,
+          298
+        ],
+        [
+          800,
+          298
+        ],
+        [
+          800,
+          596
+        ],
+        [
+          500,
+          596
+        ]
+      ],
+      "color_hint": "purple",
+      "source": "manual",
+      "confidence": 0.8
+    },
+    {
+      "zone_id": "PERSONAL_CARE",
+      "label": "Personal Care & Bath",
+      "polygon": [
+        [
+          800,
+          0
+        ],
+        [
+          1100,
+          0
+        ],
+        [
+          1100,
+          298
+        ],
+        [
+          800,
+          298
+        ]
+      ],
+      "color_hint": "teal",
+      "source": "manual",
+      "confidence": 0.8
+    },
+    {
+      "zone_id": "PROMOTIONS",
+      "label": "Promotions & Offers Display",
+      "polygon": [
+        [
+          800,
+          298
+        ],
+        [
+          1100,
+          298
+        ],
+        [
+          1100,
+          596
+        ],
+        [
+          800,
+          596
+        ]
+      ],
+      "color_hint": "yellow",
+      "source": "manual",
+      "confidence": 0.75
+    },
+    {
+      "zone_id": "BILLING",
+      "label": "Billing / Checkout",
+      "polygon": [
+        [
+          1100,
+          0
+        ],
+        [
+          1415,
+          0
+        ],
+        [
+          1415,
+          596
+        ],
+        [
+          1100,
+          596
+        ]
+      ],
+      "color_hint": "red",
+      "source": "manual",
+      "confidence": 0.95
+    }
+  ]
+}
