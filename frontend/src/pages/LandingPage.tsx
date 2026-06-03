@@ -2,8 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Video, Map, Users, AlertTriangle, Brain, Zap,
-  ArrowRight, ChevronDown, Activity, Eye, Shield,
-  BarChart3, Cpu, Layers, GitBranch
+  ArrowRight, Activity, Eye, BarChart3
 } from 'lucide-react';
 
 /* ─── Feature Cards Data ─────────────────────────────────────────── */
@@ -702,7 +701,6 @@ const LandingPage: React.FC = () => {
             gap: 20,
           }}>
             {PAGES.map(page => {
-              const Icon = page.icon;
               return (
                 <Link key={page.path} to={page.path} style={{ textDecoration: 'none' }}>
                   <div

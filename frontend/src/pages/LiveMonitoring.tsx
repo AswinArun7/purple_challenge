@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Video, Users, Cpu, Activity, AlertTriangle, Wifi, Eye } from 'lucide-react';
+import { Users, Cpu, Activity, AlertTriangle, Wifi, Eye } from 'lucide-react';
 import Header from '../components/Header';
 import AlertBadge from '../components/AlertBadge';
 import { useApi } from '../hooks/useApi';

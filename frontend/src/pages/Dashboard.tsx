@@ -4,7 +4,7 @@ import {
   XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer
 } from 'recharts';
 import {
-  Users, Clock, AlertTriangle, TrendingUp,
+  Users, Clock, AlertTriangle,
   ShoppingBag, Percent, Activity
 } from 'lucide-react';
 import Header from '../components/Header';
@@ -198,7 +198,7 @@ const Dashboard: React.FC = () => {
                     ))}
                   </Pie>
                   <Tooltip
-                    formatter={(val: number, name: string) => [`${val} customers`, name]}
+                    formatter={(val: any, name: any) => [`${val} customers`, name]}
                     contentStyle={{
                       background: 'var(--bg-tertiary)',
                       border: '1px solid var(--border-card)',
@@ -244,7 +244,7 @@ const Dashboard: React.FC = () => {
                 <XAxis dataKey="zone" tick={{ fill: 'var(--text-muted)', fontSize: 11 }} />
                 <YAxis tick={{ fill: 'var(--text-muted)', fontSize: 11 }} unit=" min" />
                 <Tooltip
-                  formatter={(val: number) => [`${val} min avg dwell`]}
+                  formatter={(val: any) => [`${val} min avg dwell`]}
                   contentStyle={{
                     background: 'var(--bg-tertiary)', border: '1px solid var(--border-card)',
                     borderRadius: '8px', fontSize: '0.8rem',

@@ -70,7 +70,7 @@ const HeatmapAnalytics: React.FC = () => {
                   <rect x="1" y="1" width="98" height="58" fill="none" stroke="var(--border-primary)" strokeWidth="0.5" rx="1" />
 
                   {/* Zone rectangles */}
-                  {data?.zones.map((zone: ZoneDensity, i) => {
+                  {data?.zones.map((zone: ZoneDensity) => {
                     const heatColor = getHeatColor(zone.intensity);
                     return (
                       <g key={zone.zone}>

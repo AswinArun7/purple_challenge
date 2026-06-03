@@ -66,7 +66,7 @@ const KPICard: React.FC<KPICardProps> = ({
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           flexShrink: 0,
         }}>
-          {React.cloneElement(icon as React.ReactElement, { size: 18, color: iconColor })}
+          {React.cloneElement(icon as React.ReactElement<any>, { size: 18, color: iconColor })}
         </div>
       </div>
 
